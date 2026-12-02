@@ -1,0 +1,53 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: 7ceef4ed-577e-4e31-b5eb-a5e20925add1
+name: ecommerce_silver_quarantine
+version: 1.0.0
+status: draft
+description:
+  purpose: Preserve rejected source rows with quality reasons and run lineage.
+  limitations: raw_record may contain PII and must be access-controlled.
+schema:
+  - name: quarantine
+    logicalType: object
+    physicalType: table
+    properties:
+      - name: entity
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: source_key
+        logicalType: string
+        physicalType: string
+      - name: reason_codes
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: raw_record
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - contains-pii
+      - name: _source_file
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _ingested_at
+        logicalType: timestamp
+        physicalType: timestamp
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _run_id
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: quarantined_at
+        logicalType: timestamp
+        physicalType: timestamp
+        required: true

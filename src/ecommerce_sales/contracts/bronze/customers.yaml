@@ -1,0 +1,65 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: 175f180f-68af-46f7-927f-04b85d6f75a8
+name: ecommerce_customers_bronze
+version: 1.0.0
+status: draft
+description:
+  purpose: Define the raw customer table sourced from Customer.xlsx.
+schema:
+  - name: customers_raw
+    logicalType: object
+    physicalType: table
+    properties:
+      - name: customer_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: customer_name
+        logicalType: string
+        physicalType: string
+      - name: email
+        logicalType: string
+        physicalType: string
+      - name: phone
+        logicalType: string
+        physicalType: string
+      - name: address
+        logicalType: string
+        physicalType: string
+      - name: segment
+        logicalType: string
+        physicalType: string
+      - name: country
+        logicalType: string
+        physicalType: string
+      - name: city
+        logicalType: string
+        physicalType: string
+      - name: state
+        logicalType: string
+        physicalType: string
+      - name: postal_code
+        logicalType: string
+        physicalType: string
+      - name: region
+        logicalType: string
+        physicalType: string
+      - name: _source_file
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _ingested_at
+        logicalType: timestamp
+        physicalType: timestamp
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _run_id
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata

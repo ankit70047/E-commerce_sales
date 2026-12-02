@@ -1,0 +1,68 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: 1ddc2430-5df3-422c-8aee-859af73c1921
+name: ecommerce_order_lines_bronze
+version: 1.0.0
+status: draft
+description:
+  purpose: Define the raw order-line table sourced from Orders.json.
+schema:
+  - name: order_lines_raw
+    logicalType: object
+    physicalType: table
+    properties:
+      - name: row_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: order_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: order_date
+        logicalType: string
+        physicalType: string
+      - name: ship_date
+        logicalType: string
+        physicalType: string
+      - name: ship_mode
+        logicalType: string
+        physicalType: string
+      - name: customer_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: product_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: quantity
+        logicalType: string
+        physicalType: string
+      - name: price
+        logicalType: string
+        physicalType: string
+      - name: discount
+        logicalType: string
+        physicalType: string
+      - name: profit
+        logicalType: string
+        physicalType: string
+      - name: _source_file
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _ingested_at
+        logicalType: timestamp
+        physicalType: timestamp
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _run_id
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata

@@ -1,0 +1,50 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: a9e69b39-50f0-446f-ab16-c6fd21e8881f
+name: ecommerce_products_bronze
+version: 1.0.0
+status: draft
+description:
+  purpose: Define the raw product table sourced from Products.csv.
+schema:
+  - name: products_raw
+    logicalType: object
+    physicalType: table
+    properties:
+      - name: product_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: category
+        logicalType: string
+        physicalType: string
+      - name: sub_category
+        logicalType: string
+        physicalType: string
+      - name: product_name
+        logicalType: string
+        physicalType: string
+      - name: state
+        logicalType: string
+        physicalType: string
+      - name: price_per_product
+        logicalType: string
+        physicalType: string
+      - name: _source_file
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _ingested_at
+        logicalType: timestamp
+        physicalType: timestamp
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _run_id
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata

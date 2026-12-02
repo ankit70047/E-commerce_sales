@@ -1,0 +1,15 @@
+bundle:
+  name: ecommerce-sales
+
+include:
+  - resources/jobs/*.yml
+
+workspace:
+  host: https://dbc-bcfdcba2-16db.cloud.databricks.com
+
+targets:
+  dev:
+    default: true
+    mode: development
+  prod:
+    mode: production

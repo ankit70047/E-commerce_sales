@@ -1,0 +1,75 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: c0535f56-03cf-4454-b02f-f7716d3069fe
+name: ecommerce_order_lines_silver
+version: 1.0.0
+status: draft
+description:
+  purpose: Define typed order-line records accepted by Silver quality and relationship checks.
+schema:
+  - name: order_line
+    logicalType: object
+    physicalType: table
+    properties:
+      - name: row_id
+        logicalType: integer
+        physicalType: bigint
+        required: true
+      - name: order_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: order_date
+        logicalType: date
+        physicalType: date
+        required: true
+      - name: ship_date
+        logicalType: date
+        physicalType: date
+        required: true
+      - name: ship_mode
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: customer_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: product_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: quantity
+        logicalType: integer
+        physicalType: int
+        required: true
+      - name: price
+        logicalType: decimal
+        physicalType: decimal(18,2)
+        required: true
+      - name: discount
+        logicalType: decimal
+        physicalType: decimal(18,2)
+        required: true
+      - name: profit
+        logicalType: decimal
+        physicalType: decimal(18,2)
+        required: true
+      - name: _source_file
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _ingested_at
+        logicalType: timestamp
+        physicalType: timestamp
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _run_id
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata

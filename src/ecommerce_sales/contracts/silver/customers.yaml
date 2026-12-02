@@ -1,0 +1,73 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: 8152500a-6c8c-4a2d-bf5a-034f5c633355
+name: ecommerce_customers_silver
+version: 1.0.0
+status: draft
+description:
+  purpose: Define cleaned, typed customer records accepted by Silver quality checks.
+schema:
+  - name: customer
+    logicalType: object
+    physicalType: table
+    properties:
+      - name: customer_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: customer_name
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: email
+        logicalType: string
+        physicalType: string
+        tags:
+          - PII
+      - name: phone
+        logicalType: string
+        physicalType: string
+        tags:
+          - PII
+      - name: address
+        logicalType: string
+        physicalType: string
+        tags:
+          - PII
+      - name: segment
+        logicalType: string
+        physicalType: string
+      - name: country
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: city
+        logicalType: string
+        physicalType: string
+      - name: state
+        logicalType: string
+        physicalType: string
+      - name: postal_code
+        logicalType: string
+        physicalType: string
+      - name: region
+        logicalType: string
+        physicalType: string
+      - name: _source_file
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _ingested_at
+        logicalType: timestamp
+        physicalType: timestamp
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _run_id
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata

@@ -1,0 +1,83 @@
+resources:
+  jobs:
+    ecommerce_sales:
+      name: "[${bundle.target}] E-commerce Sales Pipeline"
+      performance_target: STANDARD
+      tags:
+        aidevkit_project: ai-dev-kit
+      parameters:
+        - name: customers_path
+          default: /Volumes/workspace/default/ecommerce_sales/Customer.xlsx
+        - name: products_path
+          default: /Volumes/workspace/default/ecommerce_sales/Products.csv
+        - name: order_lines_path
+          default: /Volumes/workspace/default/ecommerce_sales/Orders.json
+        - name: catalog
+          default: workspace
+        - name: bronze_schema
+          default: bronze
+        - name: silver_schema
+          default: silver
+        - name: gold_schema
+          default: gold
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - openpyxl==3.1.5
+              - PyYAML==6.0.4
+      tasks:
+        - task_key: bronze
+          environment_key: default
+          spark_python_task:
+            python_file: ../../src/ecommerce_sales/main.py
+            parameters:
+              - --stage
+              - bronze
+              - --customers-path
+              - "{{job.parameters.customers_path}}"
+              - --products-path
+              - "{{job.parameters.products_path}}"
+              - --order-lines-path
+              - "{{job.parameters.order_lines_path}}"
+              - --catalog
+              - "{{job.parameters.catalog}}"
+              - --schema
+              - "{{job.parameters.bronze_schema}}"
+              - --run-id
+              - "{{job.run_id}}"
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          environment_key: default
+          spark_python_task:
+            python_file: ../../src/ecommerce_sales/main.py
+            parameters:
+              - --stage
+              - silver
+              - --catalog
+              - "{{job.parameters.catalog}}"
+              - --bronze-schema
+              - "{{job.parameters.bronze_schema}}"
+              - --silver-schema
+              - "{{job.parameters.silver_schema}}"
+              - --run-id
+              - "{{job.run_id}}"
+        - task_key: gold
+          depends_on:
+            - task_key: silver
+          environment_key: default
+          spark_python_task:
+            python_file: ../../src/ecommerce_sales/main.py
+            parameters:
+              - --stage
+              - gold
+              - --catalog
+              - "{{job.parameters.catalog}}"
+              - --silver-schema
+              - "{{job.parameters.silver_schema}}"
+              - --gold-schema
+              - "{{job.parameters.gold_schema}}"
+              - --run-id
+              - "{{job.run_id}}"

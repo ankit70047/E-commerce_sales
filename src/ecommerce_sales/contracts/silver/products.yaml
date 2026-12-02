@@ -1,0 +1,54 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: 3186b10e-a9a8-4a87-bd63-8ec86ee00620
+name: ecommerce_products_silver
+version: 1.0.0
+status: draft
+description:
+  purpose: Define cleaned, typed product records accepted by Silver quality checks.
+schema:
+  - name: product
+    logicalType: object
+    physicalType: table
+    properties:
+      - name: product_id
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: category
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: sub_category
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: product_name
+        logicalType: string
+        physicalType: string
+        required: true
+      - name: state
+        logicalType: string
+        physicalType: string
+      - name: price_per_product
+        logicalType: decimal
+        physicalType: decimal(18,9)
+        required: true
+      - name: _source_file
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _ingested_at
+        logicalType: timestamp
+        physicalType: timestamp
+        required: true
+        tags:
+          - ingestion-metadata
+      - name: _run_id
+        logicalType: string
+        physicalType: string
+        required: true
+        tags:
+          - ingestion-metadata
